@@ -1,0 +1,45 @@
+VM-UNet Teacher 
+___________________________
+Input torch.Size([2, 256, 256, 3])
+Downx4
+
+Encoder:
+E1: torch.Size([2, 64, 64, 96])
+E2: torch.Size([2, 32, 32, 192])
+E3: torch.Size([2, 16, 16, 384])
+E4: torch.Size([2, 8, 8, 768])
+
+Bottleneck:
+B: torch.Size([2, 8, 8, 768])
+
+Decoder:
+D4: torch.Size([2, 8, 8, 768])
+D3: torch.Size([2, 16, 16, 384])
+D2: torch.Size([2, 32, 32, 192])
+D1: torch.Size([2, 64, 64, 96])
+
+Output sigmoid:
+ouput: torch.Size([2, 1, 256, 256]) 
+
+
+
+Student
+_____________________________
+Input torch.Size([2, 256, 256, 3])
+Downx2
+Encoder: 
+E0: torch.Size([2, 128, 128, 24])
+E1: torch.Size([2, 64, 64, 48])
+E2: torch.Size([2, 32, 32, 96])
+E3: torch.Size([2, 16, 16, 192])
+E4: torch.Size([2, 8, 8, 384])
+Bottleneck:
+B: torch.Size([2, 8, 8, 384])
+Decoder:
+D4: torch.Size([2, 8, 8, 384])
+D3: torch.Size([2, 16, 16, 192])
+D2: torch.Size([2, 32, 32, 96])
+D1: torch.Size([2, 64, 64, 48])
+D0: torch.Size([2, 128, 128, 24])
+Output sigmoid:
+ouput: torch.Size([2, 1, 256, 256])
